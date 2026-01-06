@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xin lỗi vợ iu ạ ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #ffe6e6;
+            /* Light pink background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            /* Prevent scrollbars when button moves */
+        }
+
+        .container {
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            max-width: 90%;
+            width: 400px;
+            position: relative;
+        }
+
+        img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        img:hover {
+            transform: scale(1.05);
+        }
+
+        h1 {
+            color: #ff6b6b;
+            font-size: 24px;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            /* For button positioning context if needed */
+            min-height: 60px;
+            /* Reserve space */
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Nunito', sans-serif;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        #yesBtn {
+            background-color: #4ecdc4;
+            color: white;
+            box-shadow: 0 4px 0 #2cb5ac;
+        }
+
+        #yesBtn:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        #noBtn {
+            background-color: #ff6b6b;
+            color: white;
+            box-shadow: 0 4px 0 #e05252;
+            position: relative;
+            /* Starts relative, becomes absolute */
+            z-index: 100;
+            /* Ensure it stays on top */
+        }
+
+        /* Success Message Styling */
+        .success-message {
+            display: none;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Confetti effect (simple CSS implementation) */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div id="content">
+            <img id="memeImage" src="apology_meme.png" alt="Cute Sorry Meme">
+            <h1 id="mainText">Vợ iu ơi cho anh xin lỗi ạa 🥺</h1>
+
+            <div class="buttons">
+                <button id="yesBtn">Tha thứ ❤️</button>
+                <button id="noBtn">Không tha thứ 😤</button>
+            </div>
+        </div>
+
+        <div id="successContent" class="success-message">
+            <img src="happy_meme.png" alt="Happy Meme">
+            <h1>Cám ơn vợ iu vì đã tha thứ cho anh ạaaa ❤️❤️❤️</h1>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const content = document.getElementById('content');
+        const successContent = document.getElementById('successContent');
+        const mainText = document.getElementById('mainText');
+        const memeImage = document.getElementById('memeImage');
+
+        let rejectionCount = 0;
+        const maxRejections = 12;
+        let currentScale = 1;
+        let currentYesScale = 1;
+
+        function moveButton() {
+            rejectionCount++;
+
+            // Shrink No button
+            currentScale -= 0.08; // Decrease scale
+            if (currentScale < 0) currentScale = 0;
+            noBtn.style.transform = `scale(${currentScale})`;
+
+            // Grow Yes button
+            currentYesScale += 0.2; // Increase scale
+            yesBtn.style.transform = `scale(${currentYesScale})`;
+
+            // If reached max rejections, hide completely
+            if (rejectionCount >= maxRejections) {
+                noBtn.style.display = 'none';
+                return;
+            }
+
+            // Move to random position
+            // We use fixed positioning to move it anywhere on screen
+            noBtn.style.position = 'fixed';
+
+            const maxX = window.innerWidth - noBtn.offsetWidth;
+            const maxY = window.innerHeight - noBtn.offsetHeight;
+
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // Move on hover (desktop)
+        noBtn.addEventListener('mouseover', moveButton);
+
+        // Move on click (mobile/touch or fast clicks)
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault(); // Prevent actual click if possible
+            moveButton();
+        });
+
+        // Touch start for mobile to make it harder
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+
+        yesBtn.addEventListener('click', () => {
+            content.style.display = 'none';
+            successContent.style.display = 'block';
+            createConfetti();
+        });
+
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#ffe66d', '#ff9ff3'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                confetti.style.top = -10 + 'px';
+                document.body.appendChild(confetti);
+            }
+        }
+    </script>
+</body>
+
+</html>
